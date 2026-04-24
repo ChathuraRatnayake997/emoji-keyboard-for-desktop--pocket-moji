@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pocket Moji</title>
+    <link href="https://fonts.googleapis.com/css2?family=Crafty+Girls&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Color+Emoji&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <div class="paper-overlay"></div>
+    <div class="left-spiral spiral-binding"></div>
+    <div class="right-spiral spiral-binding"></div>
+    <div id="toast">Copied! ✨</div>
+
+    <!-- SVG Filter for ink bleed effect -->
+    <svg style="position:fixed; top:-100%">
+        <filter id="ink-bleed">
+            <feTurbulence type="fractalNoise" baseFrequency="0.12" numOctaves="3" result="noise" />
+            <feDisplacementMap in="SourceGraphic" in2="noise" scale="5" />
+            <feGaussianBlur stdDeviation="0.4" />
+        </filter>
+    </svg>
+
+    <header class="header">
+        <h1 class="pocket-moji-title">pocket moji</h1>
+    </header>
+
+    <main class="notebook-container">
+        <article class="writing-area" id="editor" contenteditable="true" spellcheck="false"></article>
+    </main>
+
+    <!-- Category tabs -->
+    <div class="drawer-header" id="category-tabs">
+        <!-- Dynamic tabs will be inserted here -->
+    </div>
+
+    <!-- Fixed emoji container -->
+    <div class="emoji-container">
+        <!-- Emoji grid -->
+        <div class="emoji-grid" id="emojiGrid"></div>
+    </div>
+
+
+
+    <div class="notebook-tools">
+        <div class="tool-item" onclick="clearPage()" title="Eraser">
+            <span style="font-size: 30px;">🗑️</span>
+        </div>
+        <div class="tool-item" onclick="copyPage()" title="Copy All">
+            <span style="font-size: 30px;">📋</span>
+        </div>
+    </div>
+
+    <!-- Search Bar -->
+    <div class="search-container">
+        <input type="text" id="search-bar" placeholder="Search emojis..." class="search-bar">
+    </div>
+
+    <div class="sticker-drawer">
+        <!-- Keyboard UI here -->
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <h2>Pocket moji</h2>
+            <p>Emojies for You</p>
+            <p class="copyright">© 2026 All rights reserved</p>
+        </div>
+    </footer>
+
+    <!-- FAB START -->
+    <div class="fab-wrapper">
+        <div class="morph-card" id="fabCard" onclick="toggleFab()">
+            <div class="fab-trigger-label">i</div>
+            <button class="fab-close-btn" onclick="closeFab(event)">&times;</button>
+
+            <div class="fab-content">
+                <div class="profile-header">
+                    <h2>By Chathura Ratnayake</h2>
+                    <p>I study the world by day, build my own by night.</p>
+                </div>
+
+                <div class="tab-bar">
+                    <button class="tab-btn active" onclick="switchTab(event, 'bioPanel')">About</button>
+                    <button class="tab-btn" onclick="switchTab(event, 'creditPanel')">Acknowledgements</button>
+                </div>
+
+                <div id="bioPanel" class="tab-panel active">
+                    <p>Pocket Moji is a fun and user-friendly emoji keyboard application designed to help you express yourself with a wide variety of emojis. This application features a notebook-style interface with spiral bindings, making it feel like a physical notebook for your emoji collection.</p>
+                    <p>With Pocket Moji, you can easily browse through different categories of emojis, search for specific emojis, and add them to your writing area. You can also copy your creations to the clipboard or clear the writing area with a single click.</p>
+                </div>
+
+                <div id="creditPanel" class="tab-panel">
+                    <ul class="credits-list">
+                        <li>
+                            <span class="label">Noto Color Emoji</span>
+                            <span class="license">by Google • SIL Open Font License 1.1</span>
+                        </li>
+                        <li>
+                            <span class="label">Crafty Girls Font</span>
+                            <span class="license">by Font Squirrel • SIL Open Font License 1.1</span>
+                        </li>
+                        <li>
+                            <span class="label">Inter Font</span>
+                            <span class="license">by Rasmus Andersson • SIL Open Font License 1.1</span>
+                        </li>
+                        <li>
+                            <span class="label">Unicode Emoji Data</span>
+                            <span class="license">by Muan • MIT License</span>
+                        </li>
+                        <li>
+                            <span class="label">Paper Texture</span>
+                            <span class="license">by Transparent Textures • CC0 Public Domain</span>
+                        </li>
+                    </ul>
+                    <p style="font-size: 11px; margin-top: 10px; font-style: italic;">This project stands on the shoulders of giants. Thank you to all open-source contributors.</p>
+                </div>
+
+                <a href="https://chathuraratnayake997.github.io/" class="project-btn">View my other projects →</a>
+            </div>
+        </div>
+    </div>
+    <!-- FAB END -->
+
+    <script src="script.js"></script>
+</body>
+</html>

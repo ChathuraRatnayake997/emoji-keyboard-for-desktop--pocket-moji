@@ -1,0 +1,517 @@
+:root {
+            --line-color: #a2d2ff;
+            --ink-blue: #0056b3;
+            --paper-white: #ffffff;
+            --pencil-gray: #333333;
+            --line-height: 32px; 
+            --side-offset: 20px; /* Space from edges to protect from holes */
+            --emoji-font: "Noto Color Emoji", sans-serif;
+        }
+
+        * { box-sizing: border-box; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: var(--paper-white);
+            font-family: 'Crafty Girls', cursive;
+            overflow: hidden;
+        }
+
+        /* 1. THE BALANCED NOTEBOOK PAGE (RED LINES REMOVED) */
+        .notebook-container {
+            width: 100vw;
+            height: 100vh;
+            position: relative;
+            /* Only Horizontal Blue Lines */
+            background-image: 
+                repeating-linear-gradient(transparent, transparent calc(var(--line-height) - 1px), var(--line-color) var(--line-height));
+            background-size: 100% var(--line-height);
+            overflow-y: auto;
+            padding-bottom: 250px; 
+        }
+
+        /* Header */
+        .header {
+            position: relative;
+            background: var(--paper-white);
+            border-bottom: 1px solid var(--line-color);
+            z-index: 5;
+            padding: 20px 0;
+        }
+
+        .pocket-moji-title {
+            text-align: center;
+            font-size: 65px;
+            color: var(--ink-blue);
+            margin: 0;
+            padding: 15px 0;
+            font-weight: bold;
+            letter-spacing: 2px;
+            line-height: 1.2;
+        }
+
+        /* Spiral Binding on both sides */
+        .spiral-binding {
+            position: fixed;
+            top: 0; bottom: 0; width: 45px;
+            background-image: radial-gradient(circle, #d1d5db 8px, transparent 9px);
+            background-size: 45px 45px;
+            background-position: center 10px;
+            z-index: 10;
+            pointer-events: none;
+        }
+        .left-spiral { left: 0; border-right: 1px solid #f9f9f9; }
+        .right-spiral { right: 0; border-left: 1px solid #f9f9f9; }
+
+        /* 2. CENTERED WRITING AREA */
+        .writing-area {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            min-height: 150px;
+            max-height: 200px;
+            /* Side padding accounts for hole protection */
+            padding: calc(var(--line-height) * 2) calc(var(--side-offset)) 20px calc(var(--side-offset)); 
+            line-height: var(--line-height);
+            font-size: 24px;
+            color: var(--ink-blue);
+            outline: none;
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            overflow-y: auto;
+            text-align: center;
+        }
+
+        .writing-area::-webkit-scrollbar {
+            width: 0;
+        }
+
+        /* 3. UTILITY TOOLS (Centered) */
+        .notebook-tools {
+            position: fixed;
+            top: 270px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 40px;
+            z-index: 110;
+        }
+
+        /* Separator between typing space and keyboard */
+        .keyboard-separator {
+            position: fixed;
+            top: 340px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80%;
+            height: 1px;
+            background: rgba(162, 210, 255, 0.5);
+            z-index: 100;
+        }
+
+        .tool-item {
+            cursor: pointer;
+            transition: 0.2s;
+            width: 50px; height: 50px;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .tool-item:hover {
+            border: 2px solid var(--ink-blue);
+            border-radius: 40% 60% 50% 50% / 50% 40% 60% 50%;
+            background: rgba(162, 210, 255, 0.1);
+            transform: scale(1.1);
+        }
+
+        /* 4. BALANCED STICKER DRAWER */
+        .search-container {
+            position: fixed;
+            top: 330px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 600px;
+            text-align: center;
+            z-index: 105;
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 10px 20px;
+            font-family: 'Crafty Girls', cursive;
+            font-size: 18px;
+            border: none;
+            border-radius: 0;
+            outline: none;
+            background: transparent;
+            color: #666666;
+            transition: 0.2s;
+        }
+
+        .search-bar:focus {
+            border: none;
+            background: transparent;
+            color: #333333;
+        }
+
+        .search-bar::placeholder {
+            color: rgba(102, 102, 102, 0.7);
+        }
+
+        .emoji-container {
+            position: fixed;
+            top: 430px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1400px;
+            height: 338px;
+            padding:10px calc(var(--side-offset)) 150px;
+            z-index: 50;
+            overflow-y: auto;
+            background: transparent;
+        }
+
+        .drawer-header {
+            position: fixed;
+            top: 360px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 1200px;
+            padding: 10px 0;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            background: transparent;
+            z-index: 100;
+        }
+
+        .drawer-header .tab-btn {
+            font-size: 30px;
+            cursor: pointer;
+            filter: grayscale(1);
+            opacity: 0.3;
+            transition: 0.2s;
+        }
+
+        .drawer-header .tab-btn.active {
+            filter: grayscale(0); opacity: 1;
+            border-bottom: none;
+        }
+
+        .emoji-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: flex-start;
+            gap: 8px;
+            padding: 10px 0 150px 0;
+            width: 100%;
+        }
+
+        .emoji-container::-webkit-scrollbar {
+            width: 0;
+        }
+
+        .sticker-drawer {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 800px;
+            height: 200px;
+            z-index: 100;
+            background: transparent;
+            pointer-events: none;
+        }
+
+        .emoji-key {
+            font-size: 32px;
+            font-family: var(--emoji-font);
+            cursor: pointer;
+            transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            user-select: none;
+            width: 54px; height: 54px;
+            display: flex; align-items: center; justify-content: center;
+            border: 2px solid transparent;
+        }
+
+        .emoji-key:hover {
+            z-index: 10; 
+            transform: scale(1.6) rotate(-5deg);
+            border: 2px solid var(--ink-blue);
+            border-radius: 45% 55% 50% 45% / 50% 45% 55% 50%;
+            background: rgba(162, 210, 255, 0.2);
+        }
+
+        .emoji-key:active { transform: scale(0.95); }
+
+        .emoji-grid-viewport::-webkit-scrollbar { width: 0; }
+
+        #toast {
+            position: fixed;
+            top: 40px; right: 40px;
+            background: var(--ink-blue);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px 10px 20px 5px;
+            opacity: 0;
+            transition: 0.3s;
+            z-index: 200;
+            pointer-events: none;
+        }
+
+        .paper-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none; opacity: 0.04;
+            background-image: url('https://www.transparenttextures.com/patterns/paper-fibers.png');
+            z-index: 150;
+        }
+
+        .stamp {
+            position: fixed;
+            pointer-events: none;
+            color: var(--ink-blue);
+            border: 5px solid var(--ink-blue);
+            border-radius: 50%;
+            width: 130px;
+            height: 130px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            font-weight: 900;
+            text-transform: uppercase;
+            filter: url(#ink-bleed);
+            opacity: 0;
+            z-index: 1000;
+            transform-origin: center;
+        }
+
+        .stamp::before {
+            content: '';
+            position: absolute;
+            width: 88%;
+            height: 88%;
+            border: 2px solid var(--ink-blue);
+            border-radius: 50%;
+        }
+
+        .splatter {
+            position: fixed;
+            background: var(--ink-blue);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 999;
+        }
+
+        .animate-slam {
+            animation: stamp-hit 0.8s ease-in forwards;
+        }
+
+        @keyframes stamp-hit {
+            0% {
+                transform: scale(4) rotate(var(--rot));
+                opacity: 0;
+            }
+            10% {
+                transform: scale(1) rotate(var(--rot));
+                opacity: 0.85;
+            }
+            80% {
+                opacity: 0.85;
+            }
+            100% {
+                opacity: 0;
+                transform: scale(1.02) rotate(var(--rot));
+            }
+        }
+
+        .shake {
+            animation: shake-screen 0.1s ease-in-out 2;
+        }
+        @keyframes shake-screen {
+            0% { transform: translate(0,0); }
+            50% { transform: translate(3px, 3px); }
+            100% { transform: translate(0,0); }
+        }
+
+        /* Footer */
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background: var(--paper-white);
+            z-index: 5;
+            padding: 5px 0;
+        }
+
+        .footer-content {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 0 var(--side-offset);
+        }
+
+        .footer h2 {
+            display: inline-block;
+            margin: 0 8px 0 0;
+            font-size: 16px;
+            color: #6b7280;
+            font-weight: bold;
+            font-family: 'Crafty Girls', cursive;
+        }
+
+        .footer p {
+            display: inline-block;
+            margin: 0 0 3px 0;
+            font-size: 12px;
+            color: #6b7280;
+            font-family: 'Crafty Girls', cursive;
+        }
+
+        .footer .copyright {
+            display: block;
+            margin-top: 3px;
+        }
+
+        /* FAB Styles */
+        .fab-wrapper {
+            position: fixed;
+            bottom: 40px;
+            right: 60px;
+            z-index: 10000;
+            pointer-events: auto;
+        }
+
+        .morph-card {
+            width: 60px;
+            height: 60px;
+            background: var(--paper-white);
+            border: 2px solid var(--ink-blue);
+            border-radius: 48% 52% 45% 55% / 55% 45% 55% 45%;
+            box-shadow: 4px 4px 0px var(--line-color);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            overflow: visible;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .morph-card.expanded {
+            width: 340px;
+            height: 440px;
+            border-radius: 15px 5px 25px 8px / 10px 20px 12px 30px;
+            cursor: default;
+            background: #fffef2;
+            box-shadow: 10px 10px 0px var(--line-color);
+        }
+
+        .fab-trigger-label {
+            position: absolute;
+            top: 12px;
+            font-size: 28px;
+            font-weight: bold;
+            color: var(--ink-blue);
+            transition: opacity 0.3s;
+        }
+        .expanded .fab-trigger-label { opacity: 0; }
+
+        /* Close Button */
+        .fab-close-btn {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            width: 30px;
+            height: 30px;
+            border: 1px solid var(--ink-blue);
+            background: transparent;
+            color: var(--ink-blue);
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: inherit;
+            font-weight: bold;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: all 0.4s var(--spring);
+            z-index: 10;
+        }
+        .expanded .fab-close-btn { opacity: 1; transform: scale(1); transition-delay: 0.3s; }
+
+        /* CONTENT */
+        .fab-content {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.4s ease;
+            width: 100%;
+            padding: 35px 30px;
+            box-sizing: border-box;
+            pointer-events: none;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        .expanded .fab-content { opacity: 1; transform: translateY(0); transition-delay: 0.3s; pointer-events: all; }
+
+        .profile-header { margin-bottom: 15px; }
+        .profile-header h2 { margin: 0; font-size: 22px; color: var(--ink-blue); line-height: 1.1; }
+        .profile-header p { 
+            margin: 6px 0 0; 
+            font-size: 14px; 
+            line-height: 1.3;
+            color: var(--pencil-gray); 
+            border-left: 2px solid var(--line-color);
+            padding-left: 10px;
+        }
+
+        /* TABS */
+        .tab-bar { display: flex; border-bottom: 2px solid var(--line-color); margin-bottom: 10px; }
+        .tab-btn {
+            background: none; border: none; font-family: inherit; font-size: 14px;
+            color: var(--ink-blue); padding: 5px 15px; cursor: pointer; opacity: 0.4;
+        }
+        .tab-btn.active { opacity: 1; border-bottom: 3px solid var(--ink-blue); margin-bottom: -2px; }
+
+        .tab-panel { display: none; color: var(--ink-blue); line-height: 1.4; font-size: 13px; overflow-y: auto; flex: 1; }
+        .tab-panel.active { display: flex; flex-direction: column; animation: inkAppear 0.5s ease forwards; }
+
+        .tab-panel::-webkit-scrollbar { width: 0; height: 0; }
+
+        @keyframes inkAppear { from { opacity: 0; } to { opacity: 1; } }
+
+        .tab-panel p { margin: 0 0 10px 0; }
+
+        /* VIEW PROJECTS BUTTON */
+        .project-btn {
+            margin-top: 10px;
+            text-decoration: none;
+            color: var(--ink-blue);
+            border: 2px solid var(--ink-blue);
+            padding: 10px;
+            text-align: center;
+            border-radius: 5px 15px 8px 12px / 12px 8px 15px 5px;
+            font-weight: bold;
+            transition: 0.3s;
+            background: transparent;
+            font-size: 13px;
+        }
+        .project-btn:hover {
+            background: var(--line-color);
+            transform: rotate(-1deg) scale(1.02);
+        }
+
+        .credits-list { list-style: none; padding: 0; margin: 0; font-size: 12px; }
+        .credits-list li { display: flex; flex-direction: column; padding: 8px 0; border-bottom: 1px dashed var(--line-color); }
+        .credits-list li:last-child { border-bottom: none; }
+        .credits-list .label { font-weight: bold; color: var(--ink-blue); }
+        .credits-list .license { font-size: 11px; color: var(--pencil-gray); margin-top: 2px; }
